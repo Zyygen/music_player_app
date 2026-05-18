@@ -121,4 +121,22 @@ class PlaylistController extends ChangeNotifier {
     // Trả về một URL Deep Link để người khác có thể mở thẳng vào app
     return "https://yourmusicapp.com/playlist/$playlistId";
   }
+
+  // 6. Đổi tên danh sách phát
+  void renamePlaylist(String playlistId, String newName) {
+    final index = _myPlaylists.indexWhere((p) => p.id == playlistId);
+    if (index != -1) {
+      final oldPlaylist = _myPlaylists[index];
+
+      // Tạo object Playlist mới để ghi đè (Tránh lỗi final setter)
+      _myPlaylists[index] = Playlist(
+        id: oldPlaylist.id, // Giữ nguyên ID cũ
+        name: newName,      // Cập nhật tên mới
+        songs: oldPlaylist.songs, // Giữ nguyên danh sách nhạc
+      );
+
+      _saveToStorage();
+      notifyListeners();
+    }
+  }
 }
